@@ -13,11 +13,15 @@ var urlEncoded = bodyParser.urlencoded({ extended: false });
 const app = express();
 app.use(cookieParser());
 app.use(express.json());
-
+app.use((req,res,next)=>{
+  console.log(req.url,"Url")
+  next()
+})
 app.use("/api/user/", urlEncoded, userRouter);
 app.use("/api/auth/", urlEncoded, authRouter);
 app.use("/api/post/", urlEncoded, postRouter);
 app.use("/api/comment/", urlEncoded, commentRouter);
+
 
 app.listen(7080, (req, res) => {
   console.log("server is running at http://127.0.0.1:7080");
